@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------
  *
  * spt_setup.h
- *    Initalization code for the spt_status.c module functions.
+ *    Initialization code for the spt_status.c module functions.
  *
  * Copyright (c) 2009 Daniele Varrazzo <daniele.varrazzo@gmail.com>
  *

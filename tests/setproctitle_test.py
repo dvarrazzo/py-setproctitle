@@ -75,7 +75,7 @@ print(os.popen("ps -x -o pid,command 2> /dev/null").read())
 
 @pytest.mark.skipif('sys.platform != "darwin"', reason="Mac only test")
 def test_setproctitle_darwin():
-    """Mac Activity monitor shows correct info"""
+    """Mac Activity Monitor shows correct info"""
     rv = run_script(
         r"""
 import setproctitle
@@ -439,7 +439,7 @@ print('SPT_TESTENV=testenv' in open('/proc/self/environ').read())
 
 @skip_if_no_proc_env
 def test_large_env(monkeypatch):
-    """Check that large environment doesn't get clobbered."""
+    """Check that a large environment doesn't get clobbered."""
     monkeypatch.setenv("SPT_NOENV", "1")
     for c in string.ascii_uppercase:
         monkeypatch.setenv(

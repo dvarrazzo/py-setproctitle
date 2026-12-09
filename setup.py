@@ -31,7 +31,7 @@ elif sys.platform == "darwin":
     define_macros["__darwin__"] = 1
     platform_sources.append("src/darwin_set_process_name.c")
 
-elif "bsd" in sys.platform:  # OMG, how many of them are?
+elif "bsd" in sys.platform:  # OMG, how many of them are there?
     define_macros["BSD"] = 1
     define_macros["HAVE_SETPROCTITLE"] = 1
     define_macros["HAVE_PS_STRING"] = 1

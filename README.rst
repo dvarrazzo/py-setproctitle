@@ -11,9 +11,9 @@ The ``setproctitle`` module allows a process to change its title (as displayed
 by system tools such as ``ps``, ``top`` or MacOS Activity Monitor).
 
 Changing the title is mostly useful in multi-process systems, for example
-when a master process is forked: changing the children's title allows to
-identify the task each process is busy with.  The technique is used by
-PostgreSQL_ and the `OpenSSH Server`_ for example.
+when a master process is forked: changing the children's title makes it
+possible to identify the task each process is busy with.  The technique is
+used by PostgreSQL_ and the `OpenSSH Server`_ for example.
 
 The procedure is hardly portable across different systems.  PostgreSQL provides
 a good `multi-platform implementation`__:  this package was born as a wrapper
@@ -70,7 +70,7 @@ The ``setproctitle`` module exports the following functions:
 
 The process title is usually visible in files such as ``/proc/PID/cmdline``,
 ``/proc/PID/status``, ``/proc/PID/comm``, depending on the operating system
-and kernel version. These information are used by user-space tools such as
+and kernel version. This information is used by user-space tools such as
 ``ps`` and ``top``.
 
 
@@ -112,7 +112,7 @@ A few environment variables can be used to customize the module behavior:
 Module status
 -------------
 
-The module can be currently compiled and effectively used on the following
+The module can currently be compiled and effectively used on the following
 platforms:
 
 - GNU/Linux
@@ -123,7 +123,7 @@ platforms:
 Note that on Windows there is no way to change the process string:
 what the module does is to create a *Named Object* whose value can be read
 using a tool such as `Process Explorer`_ (contribution of a more useful tool
-to be used together with ``setproctitle`` would be well accepted).
+to be used together with ``setproctitle`` would be welcome).
 
 The module can probably work on HP-UX, but I haven't found any to test with.
 It is unlikely that it can work on Solaris instead.

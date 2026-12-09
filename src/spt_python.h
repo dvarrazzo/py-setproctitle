@@ -20,7 +20,7 @@
 #endif
 
 #ifndef __darwin__
-/* defined in Modules/main.c but not publically declared */
+/* defined in Modules/main.c but not publicly declared */
 void Py_GetArgcArgv(int *argc, wchar_t ***argv);
 #endif
 
