@@ -1,7 +1,7 @@
 /*-------------------------------------------------------------------------
  *
  * spt_setup.c
- *    Initalization code for the spt_status.c module functions.
+ *    Initialization code for the spt_status.c module functions.
  *
  * Copyright (c) 2009 Daniele Varrazzo <daniele.varrazzo@gmail.com>
  *
@@ -25,7 +25,7 @@ extern char **environ;
 
 #ifndef WIN32
 
-/* Return a concatenated version of a strings vector.
+/* Return a concatenated version of a string vector.
  *
  * Return newly allocated heap space: clean it up with free().
  *
@@ -165,15 +165,15 @@ find_argv_from_env(int argc, char *arg0)
         --ptr;
         while (*ptr && ptr > limit) { --ptr; }
         if (ptr <= limit) {
-            spt_debug("failed to found arg %d start", i);
+            spt_debug("failed to find arg %d start", i);
             goto exit;
         }
         buf[i] = (ptr + 1);
         spt_debug("found argv[%d] at %p: %s", i, buf[i], buf[i]);
     }
 
-    /* The first arg has not a zero in front. But what we have is reliable
-     * enough (modulo its encoding). Check if it is exactly what found.
+    /* The first arg doesn't have a zero in front. But what we have is reliable
+     * enough (modulo its encoding). Check if it is exactly what we found.
      *
      * The check is known to fail on OS X with locale C if there are
      * non-ascii characters in the executable path. See Python issue #9167
@@ -233,7 +233,7 @@ exit:
 static int
 get_args_from_proc(int *argc_o, char **arg0_o)
 {
-    /* allow /proc/PID/cmdline, with oversize max_pid, and them some. */
+    /* allow /proc/PID/cmdline, with oversize max_pid, and then some. */
 #define FNLEN 30
     char fn[FNLEN];
 
@@ -255,7 +255,7 @@ get_args_from_proc(int *argc_o, char **arg0_o)
     }
     if (!(pid_py = PyObject_CallMethod(os, "getpid", NULL))) {
         spt_debug("calling os.getpid() failed");
-        /* os.getpid() may be not available, so ignore this error. */
+        /* os.getpid() may not be available, so ignore this error. */
         PyErr_Clear();
         goto exit;
     }
@@ -273,7 +273,7 @@ get_args_from_proc(int *argc_o, char **arg0_o)
         PyErr_Clear();
         goto exit;
     }
-    /* the file has been open in binary mode, so we get bytes */
+    /* the file has been opened in binary mode, so we get bytes */
     cl = PyObject_CallMethod(f, "read", NULL);
     if (!(tmp = PyObject_CallMethod(f, "close", NULL))) {
         spt_debug("closing failed");
@@ -335,7 +335,7 @@ exit:
  * a Python exception.
  *
  * The function overcomes three Py_GetArgcArgv shortcomings:
- * - some python parameters mess up with the original argv, e.g. -m
+ * - some python parameters mess with the original argv, e.g. -m
  *   (see issue #8)
  * - with Python 3, argv is a decoded copy and doesn't point to
  *   the original area.
@@ -362,7 +362,7 @@ get_argc_argv(int *argc_o, char ***argv_o)
             spt_debug("couldn't get a copy of argv[0]");
             goto exit;
         }
-        /* we got argv: on py2 it used to pointsto the right place in memory; on
+        /* we got argv: on py2 it used to point to the right place in memory; on
          * py3 we only got a copy of argv[0]: we will use it to look from env
          */
     }
@@ -442,8 +442,8 @@ get_argc_argv(int *argc_o, char ***argv_o)
  * Return 0 in case of success, else -1. In case of failure with an error that
  * shouldn't be ignored, also set a Python exception.
  *
- * The function should be called only once in the process lifetime.
- * so is called at module initialization. After the function is called,
+ * The function should be called only once in the process lifetime,
+ * so it is called at module initialization. After the function is called,
  * set_ps_display() can be used.
  */
 int
@@ -479,7 +479,7 @@ spt_setup(void)
 
 #else
     /* On Windows save_ps_display_args is a no-op
-     * This is a good news, because Py_GetArgcArgv seems not usable.
+     * This is good news, because Py_GetArgcArgv seems not usable.
      */
     LPTSTR init_title = GetCommandLine();
     init_ps_display(init_title);

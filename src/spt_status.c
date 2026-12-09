@@ -137,7 +137,7 @@ bool        update_process_title = true;
 
 
 #ifndef PS_USE_CLOBBER_ARGV
-/* all but one options need a buffer to write their ps line in */
+/* all options but one need a buffer to write their ps line in */
 #define PS_BUFFER_SIZE 256
 static char ps_buffer[PS_BUFFER_SIZE];
 static const size_t ps_buffer_size = PS_BUFFER_SIZE;
@@ -200,7 +200,7 @@ save_ps_display_args(int argc, char **argv)
         {
             /*
              * Clobbering environ works fine from within the process, but some
-             * external utils use /proc/PID/environ and they would find noting,
+             * external utils use /proc/PID/environ and they would find nothing,
              * or mess, if we clobber it. A user can define SPT_NOENV to limit
              * clobbering to argv (see ticket #16).
              */

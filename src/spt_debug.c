@@ -1,6 +1,6 @@
 /*-------------------------------------------------------------------------
  *
- * spt_python.c
+ * spt_debug.c
  *    A simple function for the module debugging.
  *
  * Copyright (c) 2009 Daniele Varrazzo <daniele.varrazzo@gmail.com>

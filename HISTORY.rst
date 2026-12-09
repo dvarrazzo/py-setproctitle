@@ -1,5 +1,5 @@
-Releases history
-----------------
+Release history
+---------------
 
 Version 1.3.8
 -------------
@@ -75,7 +75,7 @@ Version 1.2.3
 -------------
 
 - Added Python 3.10 packages (issue #102).
-- Added Wheel packages for macOS (issue #96).
+- Added wheel packages for macOS (issue #96).
 - Package build moved to cibuildwheel, other wheels provided (issue #47).
 
 
@@ -96,14 +96,14 @@ Version 1.2.1
 Version 1.2
 ~~~~~~~~~~~
 
-- added ``getthreadtitle()`` and ``setthreadtitle()``.
+- Added ``getthreadtitle()`` and ``setthreadtitle()``.
 - Initialisation of the module moved to the first usage: importing the module
   doesn't cause side effects.
-- Manage much longer command lines (issue #52)
+- Manage much longer command lines (issue #52).
 - Improved build on BSD, dropped ancient versions (issue #67).
-- Fixed build for Python 3.8 (issues #66, #72)
-- Added support for Python 3.9
-- Dropped support for Python < 3.6
+- Fixed build for Python 3.8 (issues #66, #72).
+- Added support for Python 3.9.
+- Dropped support for Python < 3.6.
 
 
 Version 1.1.10
@@ -125,7 +125,7 @@ Version 1.1.8
 ~~~~~~~~~~~~~
 
 - Added support for Python "diehard" 2.4 (pull request #3).
-- Fixed build on Mac OS X 10.9 Maverick (issue #27).
+- Fixed build on Mac OS X 10.9 Mavericks (issue #27).
 
 
 Version 1.1.7
@@ -186,7 +186,7 @@ Version 1.1
 Version 1.0.1
 ~~~~~~~~~~~~~
 
-- ``setproctitle()`` works even when Python messes up with argv, e.g. when run
+- ``setproctitle()`` works even when Python messes with argv, e.g. when run
   with the -m option (issue #8).
 
 
@@ -194,7 +194,7 @@ Version 1.0
 ~~~~~~~~~~~
 
 No major change since the previous version.  The module has been heavily used
-in production environment without any problem reported, so it's time to declare
+in production environments without any problem reported, so it's time to declare
 it stable.
 
 
