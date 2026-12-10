@@ -142,6 +142,44 @@ print(setproctitle.getproctitle())
     assert rv == "Hello, world!\n"
 
 
+def test_threads_getproctitle():
+    """getproctitle() returns a whole title while other threads set it."""
+    rv = run_script(
+        r"""
+import threading
+import setproctitle
+
+titles = ["t-" + "A" * 60, "t-B", "t-" + "C" * 30, "t-DDDD"]
+setproctitle.setproctitle(titles[0])
+barrier = threading.Barrier(4)
+bad = []
+
+def setter(n):
+    barrier.wait()
+    for i in range(2000):
+        setproctitle.setproctitle(titles[(i + n) % len(titles)])
+
+def getter():
+    barrier.wait()
+    for i in range(2000):
+        title = setproctitle.getproctitle()
+        if title not in titles:
+            bad.append(title)
+
+threads = [threading.Thread(target=setter, args=(0,)),
+           threading.Thread(target=setter, args=(1,)),
+           threading.Thread(target=getter),
+           threading.Thread(target=getter)]
+for t in threads:
+    t.start()
+for t in threads:
+    t.join()
+print(len(bad), repr(bad[:1]))
+"""
+    )
+    assert rv == "0 []\n"
+
+
 def test_environ():
     """Check that clobbering environ didn't break env."""
     rv = run_script(

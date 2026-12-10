@@ -23,6 +23,17 @@
 #define xstr(s) str(s)
 #define str(s) #s
 
+/* The title buffer and the setup state are process-wide. Without the GIL,
+ * concurrent calls would interleave writes to them, so serialize them. */
+#ifdef Py_GIL_DISABLED
+static PyMutex spt_mutex = {0};
+#define SPT_LOCK() PyMutex_Lock(&spt_mutex)
+#define SPT_UNLOCK() PyMutex_Unlock(&spt_mutex)
+#else
+#define SPT_LOCK()
+#define SPT_UNLOCK()
+#endif
+
 /* ----------------------------------------------------- */
 
 static char spt_setproctitle__doc__[] =
@@ -40,12 +51,14 @@ spt_setproctitle(PyObject *self, PyObject *args, PyObject *kwargs)
         return NULL;
     }
 
+    SPT_LOCK();
     if (spt_setup() < 0) {
         spt_debug("failed to initialize setproctitle");
     }
 
     /* Initialize the process title */
     set_ps_display(title, true);
+    SPT_UNLOCK();
 
     Py_RETURN_NONE;
 }
@@ -60,14 +73,19 @@ spt_getproctitle(PyObject *self, PyObject *args)
 {
     size_t tlen;
     const char *title;
+    PyObject *rv;
 
+    SPT_LOCK();
     if (spt_setup() < 0) {
         spt_debug("failed to initialize setproctitle");
     }
 
     title = get_ps_display(&tlen);
 
-    return Py_BuildValue("s#", title, (int)tlen);
+    /* Copy the title while the buffer cannot change. */
+    rv = Py_BuildValue("s#", title, (Py_ssize_t)tlen);
+    SPT_UNLOCK();
+    return rv;
 }
 
 
