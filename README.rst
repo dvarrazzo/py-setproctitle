@@ -59,6 +59,16 @@ Usage
 
     .. __: https://github.com/dvarrazzo/py-setproctitle/issues/42
 
+.. warning::
+   On macOS, calling ``fork()`` (including ``fork`` + ``exec``) after
+   importing ``setproctitle`` can crash the process (`issue #113`__).
+   Initializing ``setproctitle`` on macOS loads system frameworks that are
+   not fork-safe. Use ``spawn`` instead of ``fork``, or import
+   ``setproctitle`` after ``fork()`` in the child or parent process when
+   possible.
+
+.. __: https://github.com/dvarrazzo/py-setproctitle/issues/113
+
 
 The ``setproctitle`` module exports the following functions:
 
