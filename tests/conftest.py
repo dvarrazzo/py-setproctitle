@@ -67,23 +67,20 @@ def pyrun(pyconfig):
     return target
 
 
-@pytest.fixture(scope="session")
-def pyconfig():
-    """Return the result of 'python-config --opt' as a list of strings"""
-    pyexe = os.path.realpath(sys.executable)
+def _make_pyconfig(executable):
+    """Return a python-config runner for the given Python executable."""
+    pyexe = os.path.realpath(executable)
     ver2 = "%s.%s" % sys.version_info[:2]
     for name in (f"python{ver2}-config", "python3-config", "python-config"):
         pyconfexe = os.path.join(os.path.dirname(pyexe), name)
         if os.path.exists(pyconfexe):
             break
     else:
-        pytest.fail(
-            f"can't find python-config from executable {sys.executable}"
-        )
+        pytest.fail(f"can't find python-config from executable {executable}")
 
     # Travis' Python 3.8 is not built with --embed
-    help = sp.check_output([pyconfexe, "--help"])
-    has_embed = b"--embed" in help
+    help_proc = sp.run([pyconfexe, "--help"], stdout=sp.PIPE, stderr=sp.STDOUT)
+    has_embed = b"--embed" in help_proc.stdout
 
     def pyconfig_func(opt):
         cmdline = [pyconfexe, f"--{opt}"]
@@ -96,6 +93,12 @@ def pyconfig():
         return out.split()
 
     return pyconfig_func
+
+
+@pytest.fixture(scope="session")
+def pyconfig():
+    """Return the result of 'python-config --opt' as a list of strings"""
+    return _make_pyconfig(sys.executable)
 
 
 @pytest.fixture(scope="session")
